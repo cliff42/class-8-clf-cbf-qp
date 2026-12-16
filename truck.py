@@ -9,11 +9,11 @@ class TruckConfig(Enum):
 def force_resistance(tc, v_e):
     match tc:
         case TruckConfig.BOBTAIL:
-            return (MASS_TRACTOR * G * ROLLING_RESISTANCE) + (AIR_DRAG * v_e)**2
+            return (MASS_TRACTOR * G * ROLLING_RESISTANCE) + AIR_DRAG * v_e**2
         case TruckConfig.EMPTY_TRAILER:
-            return ((MASS_TRACTOR + MASS_TRAILER)* G * ROLLING_RESISTANCE) + (AIR_DRAG * v_e)**2
+            return ((MASS_TRACTOR + MASS_TRAILER)* G * ROLLING_RESISTANCE) + AIR_DRAG * v_e**2
         case TruckConfig.LOADED_TRAILER:
-            return ((MASS_TRACTOR + MASS_TRAILER + MASS_LOAD) * G * ROLLING_RESISTANCE) + (AIR_DRAG * v_e)**2
+            return ((MASS_TRACTOR + MASS_TRAILER + MASS_LOAD) * G * ROLLING_RESISTANCE) + AIR_DRAG * v_e**2
         case _:
             return 0
 
