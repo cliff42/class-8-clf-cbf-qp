@@ -31,11 +31,11 @@ def m_eff(tc):
 def force_brake_max(tc):
     match tc:
         case TruckConfig.BOBTAIL:
-            return 53
+            return 53000
         case TruckConfig.EMPTY_TRAILER:
-            return 88
+            return 88000
         case TruckConfig.LOADED_TRAILER:
-            return 174
+            return 174000
         case _:
             return 0
 
