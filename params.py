@@ -13,7 +13,18 @@ MASS_TRACTOR = 9000
 MASS_TRAILER = 6000
 MASS_LOAD = 21000
 
-# todo: double check these
+# control param defaults
 CLF_GAIN = 1.0
 CLF_DELTA_WEIGHT = 10.0
 ZCBF_GAIN = 0.5
+B_L_MAX = 8.0
+TAU_D = 1.8 # from Ames
+DESIRED_VEL = 27.0
+
+INITIAL_V_E = 18.0
+INITIAL_V_L = 22.0
+INITIAL_D = 90.0
+DT = 0.1
+MAX_STEP = 0.05
+RTOL = 1e-7
+ATOL = 1e-9
