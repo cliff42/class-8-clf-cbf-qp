@@ -60,7 +60,7 @@ def solve_qp(H, F, A, b, scale):
     b_scaled = b / row_scale
 
     prob = osqp.OSQP()
-    prob.setup(P, q, A_scaled, l, b_scaled, verbose=False, eps_abs=1e-8, eps_rel=1e-8, max_iter=150000, polishing=True)
+    prob.setup(P, q, A_scaled, l, b_scaled, verbose=False, eps_abs=1e-8, eps_rel=1e-8, max_iter=150000, polishing=False)
     res = prob.solve()
 
     solved = res.info.status == "solved"

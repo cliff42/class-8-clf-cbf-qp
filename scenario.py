@@ -7,6 +7,10 @@ class Scenario:
     initial_lead_speed: float | None = None
     desired_vel: float | None = None
 
+    cut_in_time: float | None = None
+    cut_in_speed: float | None = None
+    cut_in_gap: float | None = None
+    
     @property
     def duration(self):
         return self.segments[-1][1]

@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
 import dynamics
-from controller import controller
+from controller import acc_controller
 from params import B_L_MAX, TAU_D, DESIRED_VEL, CLF_GAIN, CLF_DELTA_WEIGHT, ZCBF_GAIN, INITIAL_V_E, INITIAL_V_L, INITIAL_D, DT, MAX_STEP, RTOL, ATOL
 from scenario import Scenario
 from state import State
@@ -11,7 +11,7 @@ from truck import TruckConfig
 
 def closed_loop_dynamics(_t, x_curr, a_l, tc, desired_vel):
     x = State(x_curr[0], x_curr[1], x_curr[2])
-    u = controller(x, a_l, B_L_MAX, TAU_D, desired_vel, CLF_GAIN, CLF_DELTA_WEIGHT, ZCBF_GAIN, tc)[0]
+    u = acc_controller(x, a_l, B_L_MAX, TAU_D, desired_vel, CLF_GAIN, CLF_DELTA_WEIGHT, ZCBF_GAIN, tc)[0]
 
     f_x = dynamics.f_x(x, a_l, tc)
     g_x = dynamics.g_x(tc)
@@ -38,7 +38,7 @@ def simulate(tc, scenario):
         
         x_curr = solution.y[:, -1]
 
-    z = np.array([controller(State(state[0], state[1], state[2]), scenario.lead_acceleration(time), B_L_MAX, TAU_D, desired_vel, CLF_GAIN, CLF_DELTA_WEIGHT, ZCBF_GAIN, tc)for time, state in zip(t, x_hist)])
+    z = np.array([acc_controller(State(state[0], state[1], state[2]), scenario.lead_acceleration(time), B_L_MAX, TAU_D, desired_vel, CLF_GAIN, CLF_DELTA_WEIGHT, ZCBF_GAIN, tc)for time, state in zip(t, x_hist)])
     return t, x_hist, z
 
 def plot(tc, scenario, result, output_path):
